@@ -38,6 +38,10 @@ let userAnswers = []
 let questionNum = 0;
 
 function showNextQuestion() {
+    if( questionNum >= questions.length) {
+        checkAnswers()
+        return;
+    }
     // TODO: Get the current question
     let currQues = questions[questionNum];
     // TODO: Set the text of the question element
@@ -72,28 +76,44 @@ function submitAnswer(event) {
     // TODO: Use a conditional (if/else-if) to check which option was clicked and push the option text into the userAnswer array
     if (option1.checked){
         userAnswers.push(currQues.option1);
+        option1.checked = false;
     }
     else if (option2.checked){
         userAnswers.push(currQues.option2);
+        option2.checked = false;
     }
     else if (option3.checked){
         userAnswers.push(currQues.option3);
+        option3.checked = false;
     }
     else if (option4.checked){
         userAnswers.push(currQues.option4);
+        option4.checked = false;
     }
     else {
         alert("You gotta pick one gng");
+        return;
     }
     // TODO: Add one to the question index
-
+    questionNum++;
     // TODO: Load the next question
+    showNextQuestion();
 }
 
 function checkAnswers() {
     // TODO: Iterate through the user answers array and count how many are correct
-
+    let numCorrect = 0;
+    for (let i = 0; i < userAnswers.length; i++){
+        let userAnswer = userAnswers[i];
+        let question = questions[i]
+        if (userAnswer == question.answer){
+            numCorrect++;
+        }
+    }
     // TODO: Show an alert to the user with how many they got right out of the total
-
+    alert("You got " + numCorrect + " out of " + questions.length);
     // TODO: Reset and start over
+    questionNum = 0;
+    userAnswers = [];
+    showNextQuestion();
 }
